@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible problem with MiniToo Desktop Companion
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Companion and Windows version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected behavior, and observed behavior
+      description: Include the MiniToo model, audio route, and exact sanitized error text.
+    validations:
+      required: true

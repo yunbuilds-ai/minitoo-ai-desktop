@@ -1,0 +1,9 @@
+name: Feature request
+description: Describe an improvement to the companion
+body:
+  - type: textarea
+    id: use_case
+    attributes:
+      label: Use case and useful behavior
+    validations:
+      required: true

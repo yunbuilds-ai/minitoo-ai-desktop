@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+build/
+*.spec
+*.log
+*.jsonl
+*.lnk
+.env*
+settings.json
+*.token
+*.key
