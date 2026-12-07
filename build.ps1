@@ -6,7 +6,14 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $Output = [IO.Path]::GetFullPath($Output)
-& $Python -c 'import sys,struct,tkinter; assert sys.platform=="win32" and sys.version_info[:3]==(3,12,10) and struct.calcsize("P")==8; assert tkinter.Tcl().eval("info patchlevel")=="8.6.15"'
+@'
+import struct
+import sys
+import tkinter
+
+assert sys.platform == "win32" and sys.version_info[:3] == (3, 12, 10) and struct.calcsize("P") == 8
+assert tkinter.Tcl().eval("info patchlevel") == "8.6.15"
+'@ | & $Python -
 if ($LASTEXITCODE -ne 0) { throw 'Build requires Windows x64 CPython 3.12.10 with Tcl 8.6.15' }
 if (-not $UsePreparedEnvironment) {
     & $Python -m venv (Join-Path $Output 'build-env')
